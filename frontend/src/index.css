@@ -1993,6 +1993,11 @@ p {
 }
 
 @media (max-width: 840px) {
+  .app-frame::before,
+  .app-frame::after {
+    display: none;
+  }
+
   .topbar,
   .page-heading-row,
   .meetings-page-heading-row,

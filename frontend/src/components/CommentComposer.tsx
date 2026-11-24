@@ -36,6 +36,7 @@ export function CommentComposer({
 
     if (!content) {
       setError("Escreva um comentário antes de continuar para a revisão.");
+      window.requestAnimationFrame(() => document.getElementById(textareaId)?.focus());
       return;
     }
 

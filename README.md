@@ -117,6 +117,7 @@ npm run lint
 npm run build
 npm run test:a11y
 npm run test:a11y:lighthouse
+npm run validate:week13
 ```
 
 ```powershell
@@ -158,6 +159,9 @@ python -m py_compile app\main.py
 - Cronograma revisado — aditivo das Semanas 12 a 14: [docs/cronograma-acessibilidade-revisado.md](docs/cronograma-acessibilidade-revisado.md)
 - Semana 12 — painel global de acessibilidade: [docs/semana-12-painel-acessibilidade.md](docs/semana-12-painel-acessibilidade.md)
 - Semana 12 — guia de recursos acessíveis: [docs/guia-recursos-acessiveis.md](docs/guia-recursos-acessiveis.md)
+- Semana 13 — validação por teclado e apresentação adaptável: [docs/semana-13-validacao-acessibilidade.md](docs/semana-13-validacao-acessibilidade.md)
+- Semana 13 — roteiro de validação com NVDA e feedback do clube: [docs/semana-13-roteiro-nvda-feedback.md](docs/semana-13-roteiro-nvda-feedback.md)
+- Semana 13 — backlog residual: [docs/semana-13-backlog-residual.md](docs/semana-13-backlog-residual.md)
 - Documentacao tecnica detalhada: [docs/documentacao-tecnica.md](docs/documentacao-tecnica.md)
 
 ## Limitacoes do MVP
