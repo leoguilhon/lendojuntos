@@ -21,3 +21,18 @@ A Semana 13 deve ser considerada **tecnicamente executada no recorte automatizá
 - zoom real de 200%/400% e um tema real de alto contraste forem inspecionados;
 - a versão for apresentada ao clube e o feedback real, inclusive ausência de barreiras caso seja o resultado observado, for documentado;
 - qualquer novo achado for corrigido e retestado ou mantido neste backlog com prioridade e justificativa.
+
+## Complemento de 30/11/2026
+
+O zoom nativo da aba foi verificado a 200% e 400% nas nove telas com Chromium. As medições passaram sem rolagem horizontal. O teste também ajustou e restaurou a fonte pelo painel, via teclado, nos dois níveis.
+
+A inspeção das capturas mostrou que a borda do controle cortava parte do indicador de foco dos botões de ajuste. O contorno foi movido para dentro dos botões e passou a ser verificado no teste de zoom.
+
+| ID | Situação atual | Evidência restante |
+| --- | --- | --- |
+| VAL-001 | Pendente | Sessão com NVDA nos fluxos F01–F06 e no painel |
+| VAL-002a | Medições e operação do painel aprovadas em zoom nativo | Inspeção visual de corte, sobreposição e foco nas nove telas, conforme o roteiro |
+| VAL-002b | Emulação de cores forçadas verificada | Inspeção com um tema real de contraste do Windows |
+| EXT-001 | Pendente | Apresentação ao clube e registro de feedback real |
+
+As [evidências da Semana 14](evidencias-acessibilidade/semana-14/) acompanham o [relatório final de acessibilidade](academico/Relat%C3%B3rio%20Final%20de%20Acessibilidade%20-%20LendoJuntos.pdf).

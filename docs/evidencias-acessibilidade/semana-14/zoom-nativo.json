@@ -1,0 +1,128 @@
+﻿[
+  {
+    "screen": "login",
+    "zoom": 2,
+    "dpr": 2,
+    "width": 632,
+    "scrollWidth": 632
+  },
+  {
+    "screen": "cadastro",
+    "zoom": 2,
+    "dpr": 2,
+    "width": 632,
+    "scrollWidth": 632
+  },
+  {
+    "screen": "dashboard",
+    "zoom": 2,
+    "dpr": 2,
+    "width": 632,
+    "scrollWidth": 632
+  },
+  {
+    "screen": "clube",
+    "zoom": 2,
+    "dpr": 2,
+    "width": 632,
+    "scrollWidth": 632
+  },
+  {
+    "screen": "livros",
+    "zoom": 2,
+    "dpr": 2,
+    "width": 632,
+    "scrollWidth": 632
+  },
+  {
+    "screen": "livro",
+    "zoom": 2,
+    "dpr": 2,
+    "width": 632,
+    "scrollWidth": 632
+  },
+  {
+    "screen": "encontros",
+    "zoom": 2,
+    "dpr": 2,
+    "width": 632,
+    "scrollWidth": 632
+  },
+  {
+    "screen": "encontro",
+    "zoom": 2,
+    "dpr": 2,
+    "width": 632,
+    "scrollWidth": 632
+  },
+  {
+    "screen": "perfil",
+    "zoom": 2,
+    "dpr": 2,
+    "width": 632,
+    "scrollWidth": 632
+  },
+  {
+    "screen": "login",
+    "zoom": 3.9999999999999996,
+    "dpr": 4,
+    "width": 316,
+    "scrollWidth": 316
+  },
+  {
+    "screen": "cadastro",
+    "zoom": 3.9999999999999996,
+    "dpr": 4,
+    "width": 316,
+    "scrollWidth": 316
+  },
+  {
+    "screen": "dashboard",
+    "zoom": 3.9999999999999996,
+    "dpr": 4,
+    "width": 316,
+    "scrollWidth": 316
+  },
+  {
+    "screen": "clube",
+    "zoom": 3.9999999999999996,
+    "dpr": 4,
+    "width": 316,
+    "scrollWidth": 316
+  },
+  {
+    "screen": "livros",
+    "zoom": 3.9999999999999996,
+    "dpr": 4,
+    "width": 316,
+    "scrollWidth": 316
+  },
+  {
+    "screen": "livro",
+    "zoom": 3.9999999999999996,
+    "dpr": 4,
+    "width": 316,
+    "scrollWidth": 316
+  },
+  {
+    "screen": "encontros",
+    "zoom": 3.9999999999999996,
+    "dpr": 4,
+    "width": 316,
+    "scrollWidth": 316
+  },
+  {
+    "screen": "encontro",
+    "zoom": 3.9999999999999996,
+    "dpr": 4,
+    "width": 316,
+    "scrollWidth": 316
+  },
+  {
+    "screen": "perfil",
+    "zoom": 3.9999999999999996,
+    "dpr": 4,
+    "width": 316,
+    "scrollWidth": 316
+  }
+]

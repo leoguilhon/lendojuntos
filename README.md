@@ -113,6 +113,7 @@ Comandos utilizados para validacao local:
 
 ```powershell
 cd frontend
+npx playwright install chromium --no-shell
 npm run lint
 npm run build
 npm run test:a11y
@@ -162,6 +163,7 @@ python -m py_compile app\main.py
 - Semana 13 — validação por teclado e apresentação adaptável: [docs/semana-13-validacao-acessibilidade.md](docs/semana-13-validacao-acessibilidade.md)
 - Semana 13 — roteiro de validação com NVDA e feedback do clube: [docs/semana-13-roteiro-nvda-feedback.md](docs/semana-13-roteiro-nvda-feedback.md)
 - Semana 13 — backlog residual: [docs/semana-13-backlog-residual.md](docs/semana-13-backlog-residual.md)
+- Semana 14 — [relatório final de acessibilidade](docs/academico/Relat%C3%B3rio%20Final%20de%20Acessibilidade%20-%20LendoJuntos.pdf) e [evidências finais](docs/evidencias-acessibilidade/semana-14/)
 - Documentacao tecnica detalhada: [docs/documentacao-tecnica.md](docs/documentacao-tecnica.md)
 
 ## Limitacoes do MVP

@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { mkdir, writeFile } from "node:fs/promises";
+import { chromium, expect, test } from "@playwright/test";
 import type { Locator, Page, TestInfo } from "@playwright/test";
 
 const user = { id: 1, name: "Ana Leitora", email: "ana@lendojuntos.test", bio: "Leitora de ficção." };
@@ -376,10 +377,7 @@ test.describe("Semana 13 — F01 a F06 somente com teclado", () => {
   });
 });
 
-test.describe("Semana 13 — reflow, espaçamento e cores forçadas", () => {
-  test.beforeEach(async ({ page }) => mockApi(page));
-
-  const screens = [
+const screens = [
     ["login", "/"],
     ["cadastro", "/register"],
     ["dashboard", "/dashboard"],
@@ -389,7 +387,10 @@ test.describe("Semana 13 — reflow, espaçamento e cores forçadas", () => {
     ["encontros", "/clubs/1/meetings"],
     ["encontro", "/clubs/1/meetings/100"],
     ["perfil", "/profile"],
-  ] as const;
+] as const;
+
+test.describe("Semana 13 — reflow, espaçamento e cores forçadas", () => {
+  test.beforeEach(async ({ page }) => mockApi(page));
 
   for (const [label, path] of screens) {
     test(`${label} — equivalente de zoom 400% e espaçamento WCAG 1.4.12`, async ({ page }) => {
@@ -446,4 +447,94 @@ test.describe("Semana 13 — reflow, espaçamento e cores forçadas", () => {
     await expectNoAxeViolations(page, "cores-forçadas-painel", true);
     await attachScreenshot(page, testInfo, "cores-forcadas-painel");
   });
+});
+
+test("zoom nativo da aba em 200% e 400% nas nove telas e no painel", async ({ baseURL }, testInfo) => {
+  test.setTimeout(90_000);
+  const extension = testInfo.outputPath("zoom-extension");
+  await mkdir(extension, { recursive: true });
+  await writeFile(testInfo.outputPath("zoom-extension", "manifest.json"), JSON.stringify({
+    manifest_version: 3,
+    name: "Teste de zoom do LendoJuntos",
+    version: "1.0",
+    background: { service_worker: "zoom.js" },
+  }));
+  await writeFile(testInfo.outputPath("zoom-extension", "zoom.js"), "");
+
+  const context = await chromium.launchPersistentContext(testInfo.outputPath("zoom-profile"), {
+    channel: "chromium",
+    headless: true,
+    viewport: null,
+    reducedMotion: "reduce",
+    baseURL,
+    args: [
+      "--window-size=1280,1000",
+      "--force-device-scale-factor=1",
+      `--disable-extensions-except=${extension}`,
+      `--load-extension=${extension}`,
+    ],
+  });
+  try {
+    const worker = context.serviceWorkers()[0] ?? await context.waitForEvent("serviceworker");
+    const page = context.pages()[0] ?? await context.newPage();
+    await mockApi(page);
+    await page.goto("/");
+    const client = await context.newCDPSession(page);
+
+    const measurements = [];
+    for (const factor of [2, 4]) {
+      const zoom = await worker.evaluate(async (value) => {
+        // API nativa da aba, disponível no service worker da extensão.
+        const { tabs } = (globalThis as unknown as {
+          chrome: { tabs: {
+            query(options: { active: boolean }): Promise<{ id: number }[]>;
+            setZoom(id: number, zoom: number): Promise<void>;
+            getZoom(id: number): Promise<number>;
+          } };
+        }).chrome;
+        const [tab] = await tabs.query({ active: true });
+        await tabs.setZoom(tab.id, value);
+        return tabs.getZoom(tab.id);
+      }, factor);
+      expect(zoom).toBeCloseTo(factor);
+
+      for (const [label, path] of screens) {
+        await page.goto(path);
+        await page.getByRole("main").getByRole("heading", { level: 1 }).waitFor();
+        const viewport = await page.evaluate(() => ({
+          dpr: devicePixelRatio,
+          width: document.documentElement.clientWidth,
+          scrollWidth: document.documentElement.scrollWidth,
+        }));
+        expect(viewport.dpr).toBeCloseTo(factor);
+        expect(viewport.width).toBeLessThanOrEqual(1280 / factor);
+        await expectNoHorizontalOverflow(page, `${label}-${factor * 100}%`);
+        measurements.push({ screen: label, zoom, ...viewport });
+      }
+
+      await page.goto("/dashboard");
+      const trigger = page.getByRole("button", { name: "Acessibilidade" });
+      await activateWithKeyboard(page, trigger);
+      const panel = page.getByRole("dialog", { name: "Acessibilidade" });
+      const increase = panel.getByRole("button", { name: "Aumentar tamanho da fonte" });
+      await activateWithKeyboard(page, increase, "Space");
+      await expect(increase).toHaveCSS("outline-offset", "-4px");
+      await expect(panel.getByText("Tamanho da fonte ajustado para 110%.")).toBeAttached();
+      await expectNoHorizontalOverflow(page, `painel-${factor * 100}%`);
+      const { data } = await client.send("Page.captureScreenshot", { format: "png" });
+      await testInfo.attach(`painel-zoom-${factor * 100}`, {
+        body: Buffer.from(data, "base64"),
+        contentType: "image/png",
+      });
+      await activateWithKeyboard(page, panel.getByRole("button", { name: /Restaurar/ }), "Space");
+      await page.keyboard.press("Escape");
+      await expect(trigger).toBeFocused();
+    }
+    await testInfo.attach("zoom-nativo", {
+      body: JSON.stringify(measurements, null, 2),
+      contentType: "application/json",
+    });
+  } finally {
+    await context.close();
+  }
 });

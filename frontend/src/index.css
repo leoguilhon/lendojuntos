@@ -315,6 +315,11 @@ html[data-a11y-reduce-motion="true"] *::after {
   transform: none;
 }
 
+.accessibility-stepper button:focus-visible {
+  outline-offset: -4px;
+  box-shadow: none;
+}
+
 .accessibility-stepper button:disabled {
   border: 0;
   background: #f1eeea;
